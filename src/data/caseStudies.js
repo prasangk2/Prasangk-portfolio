@@ -36,5 +36,23 @@ export const caseStudies = [
       { id: 'e1-2', source: '1', target: '2', animated: true },
       { id: 'e2-3', source: '2', target: '3', animated: true }
     ]
+  },
+  {
+    id: "product-discovery",
+    title: "Fixing Discovery & Checkout Drop-Offs",
+    description: "Architected a high-conversion search and checkout flow to reverse a 78% conversion collapse following a platform-wide UI revamp.",
+    thumbnail: "/vault/product_discovery_thumb.png",
+    siteUrl: "",
+    tags: ["Product Strategy", "Growth", "Data Analytics"],
+    year: "2024",
+    workflow: [
+      { id: '1', label: 'Diagnosis', description: 'Used PostHog to identify a 78% drop-off on search page 1.' },
+      { id: '2', label: 'Infinite Scroll', description: 'Replaced pagination to eliminate lookup friction.' },
+      { id: '3', label: 'Trust Signals', description: 'Implemented automated label rotation for high-intensity mobile cards.' }
+    ],
+    metrics: [
+      { label: "Browse Depth", value: "1.2 → 3.0" },
+      { label: "Checkout Drop-off", value: "-20%" }
+    ]
   }
 ];
