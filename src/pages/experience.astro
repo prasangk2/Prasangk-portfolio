@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/react/Navbar';
+import ExperienceIsland from '../components/react/Experience';
+import Footer from '../components/react/Footer';
+
+---
+
+<Layout title="Experience | Prasang Karadiya">
+	<Navbar client:load textColor="#FFFFFF" />
+	
+	<main style="padding: 100px 0 0;">
+		<ExperienceIsland client:load />
+	</main>
+
+	<Footer client:visible />
+</Layout>

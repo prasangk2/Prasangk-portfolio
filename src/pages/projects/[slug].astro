@@ -1,0 +1,300 @@
+---
+import { getCollection, render } from 'astro:content';
+import { caseStudies } from '../../data/caseStudies';
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/react/Navbar';
+import Footer from '../../components/react/Footer';
+// import FlowDiagram from '../../components/react/FlowDiagram/FlowDiagram';
+import Heading from '../../components/react/Heading';
+import InteractiveGroww from '../../components/react/InteractiveGroww';
+
+export async function getStaticPaths() {
+  const mdxProjects = await getCollection('projects');
+  
+  // Combine IDs from both sources
+  const ids = new Set([...mdxProjects.map(s => s.id), ...caseStudies.map(s => s.id)]);
+  
+  return Array.from(ids).map(id => ({
+    params: { slug: id },
+  }));
+}
+
+const { slug } = Astro.params;
+
+// Find data in JS or MDX
+const jsStudy = caseStudies.find(s => s.id === slug);
+const mdxProjects = await getCollection('projects');
+const mdxStudy = mdxProjects.find(p => p.id === slug);
+
+// Data normalization
+const studyData = jsStudy || (mdxStudy ? {
+  ...mdxStudy.data,
+  id: mdxStudy.id,
+  thumbnail: mdxStudy.data.thumbnail,
+  notionUrl: mdxStudy.data.notionUrl,
+} : null);
+
+if (!studyData) {
+  return Astro.redirect('/404');
+}
+
+const Content = mdxStudy ? (await render(mdxStudy)).Content : null;
+---
+
+<Layout title={`${studyData.title} | Projects and Case studies`}>
+  <Navbar client:load textColor="var(--text-white)" />
+  
+  <main style={{ backgroundColor: 'var(--bg-obsidian)', minHeight: '100vh', color: 'var(--text-silver)', position: 'relative' }}>
+    <!-- Hero Section -->
+    <section style={{ 
+      position: 'relative', 
+      height: '70vh', 
+      display: 'flex', 
+      alignItems: 'center', 
+      justifyContent: 'center', 
+      overflow: 'hidden' 
+    }}>
+      <img 
+        src={studyData.thumbnail} 
+        alt={studyData.title}
+        style={{
+          position: 'absolute',
+          top: 0, left: 0, width: '100%', height: '100%',
+          objectFit: 'cover',
+          filter: 'brightness(0.3)'
+        }}
+      />
+      <div style={{ position: 'relative', zIndex: 10, textAlign: 'center', maxWidth: '1000px', padding: '0 1.5rem' }} id="hero-content">
+        <span style={{ 
+          color: 'var(--accent-cyan)', 
+          fontWeight: 900, 
+          letterSpacing: '0.3em', 
+          textTransform: 'uppercase', 
+          marginBottom: '1.5rem', 
+          display: 'block', 
+          fontSize: '0.85rem' 
+        }}>Projects and Case studies</span>
+        <h1 style={{ 
+          fontSize: 'clamp(2.5rem, 8vw, 6rem)', 
+          fontWeight: 900, 
+          color: 'var(--text-white)', 
+          marginBottom: '2rem', 
+          lineHeight: 1.1, 
+          letterSpacing: '-0.04em' 
+        }}>
+          {studyData.title}
+        </h1>
+        <p style={{ 
+          fontSize: 'clamp(1.1rem, 2vw, 1.4rem)', 
+          color: 'var(--text-muted)', 
+          maxWidth: '750px', 
+          margin: '0 auto 2.5rem', 
+          lineHeight: 1.6, 
+          fontWeight: 300 
+        }}>
+          {studyData.description}
+        </p>
+
+        {studyData.siteUrl && (
+          <div style={{ display: 'flex', justifyContent: 'center' }}>
+            <a href={studyData.siteUrl} target="_blank" style={{ 
+              padding: '1rem 2.5rem', 
+              background: 'var(--accent-cyan)', 
+              color: 'var(--bg-obsidian)', 
+              fontWeight: 900, 
+              borderRadius: '100px', 
+              textDecoration: 'none',
+              fontSize: '0.75rem',
+              textTransform: 'uppercase',
+              letterSpacing: '0.15em',
+              transition: 'all 0.3s ease',
+              boxShadow: '0 0 20px rgba(0, 240, 255, 0.3)'
+            }} onMouseOver={(e) => { e.target.style.transform = 'translateY(-3px)'; e.target.style.boxShadow = '0 0 30px rgba(0, 240, 255, 0.5)'; }} onMouseOut={(e) => { e.target.style.transform = 'translateY(0)'; e.target.style.boxShadow = '0 0 20px rgba(0, 240, 255, 0.3)'; }}>
+              Launch Live Project ↗
+            </a>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <!-- Global Padding Wrapper -->
+    <div style={{ 
+      padding: '6rem 5%', 
+      display: 'flex', 
+      flexDirection: 'column', 
+      gap: '8rem',
+      maxWidth: '1400px',
+      margin: '0 auto'
+    }}>
+      
+      <!-- Technical Workflow (If Available) -->
+      {studyData.workflow && (
+        <section>
+          <Heading 
+            badge="Architecture"
+            title="Technical Workflow"
+            subtitle="The underlying logic and systems architecture behind this project."
+            centered={false}
+          />
+          <div style={{ marginTop: '3rem' }}>
+            <div style={{ 
+              height: '300px', 
+              display: 'flex', 
+              alignItems: 'center', 
+              justifyContent: 'center', 
+              border: '1px solid var(--glass-border)', 
+              borderRadius: '24px', 
+              background: 'var(--glass-bg)', 
+              fontStyle: 'italic', 
+              color: 'var(--text-muted)' 
+            }}>
+              <div style={{ textAlign: 'center' }}>
+                <p style={{ marginBottom: '1rem' }}>Interactive System Architecture</p>
+                <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
+                  {studyData.workflow.map((step, i) => (
+                    <div style={{ padding: '1rem', background: 'rgba(255,255,255,0.05)', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.1)' }}>
+                      <span style={{ color: 'var(--accent-cyan)', fontWeight: 800 }}>0{i+1}</span>
+                      <p style={{ fontSize: '0.8rem', marginTop: '0.5rem' }}>{step.label}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      <!-- Content -->
+      <section style={{ maxWidth: '1000px', margin: '0 auto', width: '100%' }}>
+        {slug === 'groww' ? (
+          <div class="prose prose-invert prose-cyan">
+            <InteractiveGroww client:load />
+          </div>
+        ) : studyData.pdfUrl ? (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '4rem' }}>
+            <Heading 
+              badge="Case Study"
+              title="Full Product Story"
+              subtitle="Deep dive into the problem, research, and technical execution."
+              centered={true}
+            />
+            <div style={{ 
+              width: '100%', 
+              height: '800px', 
+              borderRadius: '24px', 
+              overflow: 'hidden', 
+              border: '1px solid var(--glass-border)',
+              background: 'var(--glass-bg)',
+              position: 'relative'
+            }}>
+              <iframe 
+                src={`${studyData.pdfUrl}#toolbar=0&navpanes=0`} 
+                width="100%" 
+                height="100%" 
+                style={{ border: 'none' }}
+              >
+                <p>Your browser does not support iframes. <a href={studyData.pdfUrl}>Download the PDF</a> instead.</p>
+              </iframe>
+              <div style={{ 
+                position: 'absolute', 
+                bottom: '2rem', 
+                right: '2rem',
+                zIndex: 20
+              }}>
+                <a href={studyData.pdfUrl} download style={{ 
+                  padding: '0.75rem 1.5rem', 
+                  background: 'rgba(255,255,255,0.1)', 
+                  backdropFilter: 'blur(10px)',
+                  color: 'white', 
+                  fontWeight: 700, 
+                  borderRadius: '12px', 
+                  textDecoration: 'none',
+                  fontSize: '0.7rem',
+                  textTransform: 'uppercase',
+                  border: '1px solid rgba(255,255,255,0.2)'
+                }}>
+                  Download PDF ↓
+                </a>
+              </div>
+            </div>
+          </div>
+        ) : Content ? (
+          <div class="prose prose-invert prose-cyan">
+            <Content />
+          </div>
+        ) : (
+          <div style={{ textAlign: 'center', padding: '4rem 0' }}>
+            <p style={{ color: 'var(--text-muted)', fontStyle: 'italic' }}>Detailed case study content coming soon...</p>
+          </div>
+        )}
+      </section>
+
+      <!-- CTA Section -->
+      <section style={{ 
+        padding: '6rem 2rem', 
+        background: 'var(--glass-bg)', 
+        borderRadius: '40px', 
+        textAlign: 'center', 
+        border: '1px solid var(--glass-border)' 
+      }}>
+        <h2 style={{ fontSize: '2.5rem', fontWeight: 900, color: 'var(--text-white)', marginBottom: '2rem' }}>Ready to collaborate?</h2>
+        <div style={{ display: 'flex', justifyContent: 'center' }}>
+          <a href="/projects" style={{ 
+            padding: '1rem 2.5rem', 
+            background: 'var(--text-white)', 
+            color: 'var(--bg-obsidian)', 
+            fontWeight: 900, 
+            border: 'none',
+            borderRadius: '100px', 
+            textDecoration: 'none',
+            fontSize: '0.75rem',
+            textTransform: 'uppercase',
+            letterSpacing: '0.15em',
+            transition: 'transform 0.3s'
+          }} onMouseOver={(e) => e.target.style.transform = 'scale(1.05)'} onMouseOut={(e) => e.target.style.transform = 'scale(1)'}>
+            Back to All Projects
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <Footer client:visible />
+</Layout>
+
+<script>
+  import gsap from 'gsap';
+  
+  // Animate hero content on load
+  gsap.from('#hero-content > *', {
+    y: 30,
+    opacity: 0,
+    duration: 1,
+    stagger: 0.2,
+    ease: 'power4.out',
+    delay: 0.5
+  });
+</script>
+
+<style is:global>
+  .prose h1, .prose h2, .prose h3 {
+    font-weight: 900;
+    color: var(--text-white);
+    margin-top: 4rem;
+    margin-bottom: 2rem;
+  }
+  .prose p {
+    line-height: 1.625;
+    color: var(--text-silver);
+    margin-bottom: 2rem;
+  }
+  .prose ul {
+    list-style-type: disc;
+    list-style-position: outside;
+    margin-bottom: 3rem;
+  }
+  .prose li {
+    margin-bottom: 1rem;
+    margin-left: 1.5rem;
+  }
+</style>

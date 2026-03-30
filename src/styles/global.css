@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+:root {
+  /* Default: Dark Theme Colors (Obsidian) */
+  --bg-obsidian: #060608;
+  --bg-obsidian-rgb: 6, 6, 8;
+  --bg-obsidian-light: #0A0A0F;
+  --bg-obsidian-light-rgb: 10, 10, 15;
+  --accent-cyan: #00F0FF;
+  --accent-cyan-rgb: 0, 240, 255;
+  --accent-purple: #BB86FC;
+  
+  --text-silver: #E0E5EC;
+  --text-white: #FFFFFF;
+  --text-muted: #8892B0;
+  
+  /* Glassmorphism - Dark Mode */
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-bg-hover: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.05);
+  --glass-blur: blur(12px);
+  
+  /* Inputs - Dark Mode */
+  --input-bg: rgba(255, 255, 255, 0.02);
+  --input-border: #333;
+  --input-focus: var(--accent-cyan);
+
+  /* Footer - Dark Mode */
+  --footer-bg: #0A0A0F;
+  --footer-border: #222;
+
+  /* Nav/Layout */
+  --nav-height: 80px;
+  --section-padding: 100px 5%;
+}
+
+/* Light Theme Overrides */
+html:not(.dark) {
+  --bg-obsidian: #F8F9FA;
+  --bg-obsidian-rgb: 248, 249, 250;
+  --bg-obsidian-light: #FFFFFF;
+  --bg-obsidian-light-rgb: 255, 255, 255;
+  --accent-cyan: #0070F3;
+  --accent-cyan-rgb: 0, 112, 243;
+  --accent-purple: #7928CA;
+  
+  --text-silver: #1A1A1A;
+  --text-white: #000000;
+  --text-muted: #4A5568;
+  
+  /* Glassmorphism - Light Mode */
+  --glass-bg: rgba(0, 0, 0, 0.02);
+  --glass-bg-hover: rgba(0, 0, 0, 0.05);
+  --glass-border: rgba(0, 0, 0, 0.08);
+
+  /* Inputs - Light Mode */
+  --input-bg: #FFFFFF;
+  --input-border: #E2E8F0;
+  --input-focus: var(--accent-cyan);
+
+  /* Footer - Light Mode */
+  --footer-bg: #F1F3F5;
+  --footer-border: #E9ECEF;
+}
+
+/* --- Base Resets & Global Styles --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: radial-gradient(circle at top left, var(--bg-obsidian-light), var(--bg-obsidian) 80%);
+  background-attachment: fixed;
+  color: var(--text-silver);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  overflow-x: hidden;
+  cursor: none; /* Custom cursor implementation in Cursor.jsx */
+  scroll-behavior: smooth;
+  line-height: 1.5;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+  color: var(--text-white);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Custom Scrollbar - Minimalist */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-obsidian);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--glass-border);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-cyan);
+}
+
+/* --- Premium Typography (Replacement for Tailwind Prose) --- */
+.prose {
+  font-family: 'Inter', sans-serif;
+  line-height: 1.8;
+  color: var(--text-silver);
+  opacity: 0.9;
+}
+
+.prose h1, .prose h2, .prose h3 {
+  margin-top: 3rem;
+  margin-bottom: 1.5rem;
+  color: var(--text-white);
+}
+
+.prose p {
+  margin-bottom: 1.5rem;
+}
+
+.prose ul, .prose ol {
+  margin-bottom: 2rem;
+  padding-left: 1.5rem;
+}
+
+.prose li {
+  margin-bottom: 0.8rem;
+}
+
+.prose strong {
+  color: var(--accent-cyan);
+  font-weight: 700;
+}
+
+.prose code {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.9em;
+  color: var(--accent-purple);
+}
+
+/* Essential Animations for JS components to reference */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  animation: fadeIn 0.8s ease forwards;
+}

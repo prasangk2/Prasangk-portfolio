@@ -1,0 +1,77 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/react/Navbar';
+import Hero from '../components/react/Hero';
+import Process from '../components/react/Process';
+import LiveAISections from '../components/react/LiveAISections';
+import GraphRAGExplorer from '../components/react/GraphRAGExplorer';
+import ArchitectureFlow from '../components/react/ArchitectureFlow';
+import AboutMe from '../components/react/AboutMe';
+import Experience from '../components/react/Experience';
+import ImpactMetrics from '../components/react/ImpactMetrics';
+import DeepDive from '../components/DeepDive.astro';
+import VaultTeaser from '../components/VaultTeaser.astro';
+import Tools from '../components/react/Tools';
+import Contact from '../components/react/Contact';
+import Footer from '../components/react/Footer';
+
+// The main landing page is an assembly of React islands.
+---
+
+<Layout title="Prasang Karadiya | AI Product Manager Portfolio">
+	<Navbar client:load textColor="#FFFFFF" />
+	
+	<main style="width: 100%; display: flex; flex-direction: column; align-items: center; overflow-x: hidden;">
+		<!-- Hero is full width but its content is centered internally -->
+		<Hero client:load />
+		
+		<!-- Centered Column for all other sections -->
+		<div style="width: 100%; max-width: 1440px; padding: 0 5%; display: flex; flex-direction: column; gap: 8rem;">
+			<!-- 2. About Me -->
+			<AboutMe client:load />
+
+			<!-- 3. How I Work -->
+			<section id="process" style="width: 100%;">
+				<Process client:visible />
+			</section>
+
+			<!-- 4. Live AI Techniques -->
+			<LiveAISections client:visible />
+
+			<!-- 5. Projects I’ve Built -->
+			<DeepDive />
+
+			<!-- 6. The 4-Layer Pipeline -->
+			<ArchitectureFlow client:only="react" />
+
+			<!-- 7. Case studies -->
+			<VaultTeaser />
+
+			<!-- 8. GraphRAG Explorer -->
+			<GraphRAGExplorer client:only="react" />
+
+			<!-- 9. Proven Business Impact + Professional Experience -->
+			<div style="display: flex; flex-direction: column; gap: 4rem;">
+				<ImpactMetrics client:visible />
+				<Experience client:load />
+			</div>
+
+			<!-- 10. Core Skills + Tech Stack -->
+			<Tools client:visible />
+
+			<!-- 11. Let's Connect -->
+			<Contact client:visible />
+		</div>
+	</main>
+
+	<Footer client:visible />
+</Layout>
+
+<style>
+	main {
+		width: 100%;
+	}
+	section {
+		width: 100%;
+	}
+</style>

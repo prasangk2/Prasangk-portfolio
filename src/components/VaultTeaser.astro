@@ -1,0 +1,113 @@
+---
+import { getCollection } from 'astro:content';
+
+const entries = await getCollection('vault');
+const latestEntries = entries.sort((a, b) => 
+  (b.data.publishDate?.getTime() || 0) - (a.data.publishDate?.getTime() || 0)
+).slice(0, 10);
+
+const getTagStyle = `padding: 6px 14px; border-radius: 20px; font-size: 0.82rem; font-weight: 500; color: var(--text-silver); background: var(--glass-bg); border: 1px solid var(--glass-border); white-space: nowrap;`;
+---
+
+<section id="vault" style="background: transparent; width: 100%; overflow: hidden; text-align: left; padding: 120px 0;">
+  <div style="max-width: 1300px; margin: 0 auto; padding: 0 5%;">
+    
+    <!-- Header: Explicitly Styled -->
+    <div style="display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 60px;">
+        <span style="color: var(--accent-cyan); font-weight: 800; letter-spacing: 0.3em; font-size: 10px; text-transform: uppercase; margin-bottom: 16px; opacity: 0.8;">The Deep Dive</span>
+        <h2 style="font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 900; color: var(--text-white); line-height: 1.1; margin: 0; font-family: 'Outfit', sans-serif;">
+          Case <span class="gradient-text">studies</span>
+        </h2>
+        <p style="color: var(--text-muted); font-size: 1.2rem; max-width: 700px; font-weight: 500; line-height: 1.6; margin-top: 24px;">
+          Product strategy teardowns, tactical AI snippets, and late-night architectural notes.
+        </p>
+    </div>
+
+    <!-- Grid: Pure Inline Style Grid -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; width: 100%;">
+      {latestEntries.map((entry) => (
+        <a 
+          href={`/vault/${entry.id}`}
+          class="vault-reveal"
+          style="display: flex; flex-direction: column; background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 20px; overflow: hidden; text-decoration: none; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); height: 100%; position: relative;"
+          onmouseover="this.style.transform='translateY(-8px)'; this.style.borderColor='var(--accent-cyan)'; this.style.background='var(--glass-bg-hover)';"
+          onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='var(--glass-border)'; this.style.background='var(--glass-bg)';"
+        >
+          <!-- Thumbnail Area: Standardized -->
+          <div style="width: 100%; height: 200px; overflow: hidden; position: relative;">
+            {entry.data.image ? (
+              <img
+                src={entry.data.image}
+                alt={entry.data.title}
+                style="width: 100%; height: 100%; object-fit: cover; transition: all 0.7s ease;"
+              />
+            ) : (
+              <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, rgba(255,255,255,0.03), transparent);">
+                <span style="color: rgba(255,255,255,0.05); font-weight: 900; letter-spacing: -2px; font-size: 3rem; text-transform: uppercase;">Vault</span>
+              </div>
+            )}
+            <div style="position: absolute; inset: 0; background: linear-gradient(to top, #060608, transparent); opacity: 0.6;"></div>
+          </div>
+
+          <!-- Content Block: Matches Core Skills padding -->
+          <div style="display: flex; flex-direction: column; padding: 1.5rem; gap: 1rem; flex-grow: 1;">
+            
+            <!-- Title Section -->
+            <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                <div style="width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 4px; opacity: 0.6;">
+                    {entry.data.icon ? (
+                    <img src={entry.data.icon} alt="icon" style="width: 100%; height: 100%; object-fit: contain;" />
+                    ) : (
+                    <span style="font-size: 14px;">📄</span>
+                    )}
+                </div>
+                <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--text-white); line-height: 1.4; margin: 0; transition: color 0.3s ease;">
+                    {entry.data.title}
+                </h3>
+            </div>
+
+            <!-- Systematic Tags: Matches Pill Style -->
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto;">
+                {(entry.data.tags || []).slice(0, 3).map(tag => (
+                <div style={getTagStyle}>
+                    {tag}
+                </div>
+                ))}
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <!-- Bottom View All Button -->
+    <div style="margin-top: 80px; display: flex; justify-content: center;" class="vault-reveal">
+        <a href="/vault" style="padding: 18px 40px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 100px; color: rgba(255,255,255,0.7); font-weight: 800; text-decoration: none; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 0.2em; font-size: 11px;"
+           onmouseover="this.style.background='#FFFFFF'; this.style.color='#000000'; this.style.transform='scale(1.05)';"
+           onmouseout="this.style.background='rgba(255,255,255,0.05)'; this.style.color='rgba(255,255,255,0.7)'; this.style.transform='scale(1)';"
+        >
+            Explore Full Archive
+        </a>
+    </div>
+  </div>
+</section>
+</div>
+
+  </div>
+</section>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  document.querySelectorAll('.vault-reveal').forEach((el) => {
+    gsap.from(el, {
+      scrollTrigger: { trigger: el, start: 'top 95%', once: true },
+      opacity: 0,
+      y: 30,
+      duration: 1,
+      ease: 'expo.out',
+    });
+  });
+</script>

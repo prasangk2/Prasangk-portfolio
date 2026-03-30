@@ -1,0 +1,69 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/react/Navbar';
+import Footer from '../components/react/Footer';
+
+const entries = await getCollection('vault');
+console.log('Vault entries loaded:', entries.length);
+const sortedEntries = entries.sort((a, b) => 
+  (b.data.publishDate?.getTime() || 0) - (a.data.publishDate?.getTime() || 0)
+);
+
+const categoryColors = {
+  "GROWTH TEARDOWN": "text-emerald-400 bg-emerald-400/10 border-emerald-400/20",
+  "PRODUCT STRATEGY": "text-cyan-400 bg-cyan-400/10 border-cyan-400/20",
+  "ARCHITECTURE": "text-purple-400 bg-purple-400/10 border-purple-400/20",
+  "UI/UX CASE": "text-amber-400 bg-amber-400/10 border-amber-400/20"
+};
+---
+
+<Layout title="The Vault | Product & Growth Articles">
+  <Navbar client:load textColor="#FFFFFF" />
+  
+  <main class="bg-obsidian min-h-screen pt-32 pb-24">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="mb-16">
+        <h1 class="text-6xl font-black text-white mb-4">The <span class="gradient-text">Vault</span></h1>
+        <p class="text-gray-400 text-xl max-w-2xl font-light">
+          A collection of tactical deep-dives, growth teardowns, and architecture breakdowns for modern product builders.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {sortedEntries.map((entry) => (
+          <a 
+            href={`/vault/${entry.id}`} 
+            class="flex flex-col p-8 bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl transition-all duration-300 hover:bg-white/[0.08] hover:border-white/20 group h-full"
+          >
+            <div class="flex justify-between items-start mb-6">
+              <span class={`px-3 py-1 rounded-full text-[10px] font-black tracking-widest uppercase border ${categoryColors[entry.data.category] || 'text-gray-400 bg-gray-400/10 border-gray-400/20'}`}>
+                {entry.data.category}
+              </span>
+              <span class="text-xs text-gray-500 font-medium">
+                {entry.data.publishDate.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}
+              </span>
+            </div>
+            
+            <h3 class="text-2xl font-bold text-white mb-4 leading-snug group-hover:text-purple-400 transition-colors">
+              {entry.data.title}
+            </h3>
+            
+            <p class="text-gray-400 leading-relaxed line-clamp-3 mb-8">
+              {entry.data.excerpt}
+            </p>
+            
+            <div class="mt-auto flex items-center text-xs font-bold text-gray-500 group-hover:text-white transition-colors">
+              CONTINUE READING 
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 ml-2 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </main>
+
+  <Footer client:visible />
+</Layout>

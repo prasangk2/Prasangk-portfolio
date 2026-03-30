@@ -1,0 +1,98 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/react/Navbar';
+import LiveAISections from '../../components/react/LiveAISections';
+import DeepDive from '../../components/DeepDive.astro';
+import ArchitectureFlow from '../../components/react/ArchitectureFlow';
+import VaultTeaser from '../../components/VaultTeaser.astro';
+import GraphRAGExplorer from '../../components/react/GraphRAGExplorer';
+import Footer from '../../components/react/Footer';
+
+// The main projects page is an assembly of React islands.
+---
+
+<Layout title="Projects and Case studies | Prasang Karadiya">
+  <Navbar client:load textColor="#FFFFFF" />
+  
+  <main style="width: 100%; display: flex; flex-direction: column; align-items: center; overflow-x: hidden; background: radial-gradient(circle at top left, var(--bg-obsidian-light), var(--bg-obsidian) 80%); padding-top: 100px;">
+    
+    <!-- Premium Header -->
+    <div style="width: 100%; max-width: 1440px; padding: 100px 5% 40px; text-align: left;">
+        <h1 style="font-size: clamp(3rem, 8vw, 6rem); font-weight: 900; color: #FFFFFF; line-height: 1; margin: 0; font-family: 'Outfit', sans-serif;">
+          Projects and <br/>
+          <span class="gradient-text">Case studies</span>
+        </h1>
+        <p style="color: var(--text-muted); font-size: 1.25rem; max-width: 700px; font-weight: 500; line-height: 1.6; margin-top: 32px;">
+          A technical showcase of products I've built, AI architectures I've designed, and deep dives into product strategy.
+        </p>
+    </div>
+
+    <!-- Centered Column for all sections -->
+    <div style="width: 100%; max-width: 1440px; padding: 0 5%; display: flex; flex-direction: column; gap: 8rem; margin-bottom: 120px;">
+      
+      <!-- 1. Live AI Techniques -->
+      <section id="live-ai" class="reveal">
+        <LiveAISections client:visible />
+      </section>
+
+      <!-- 2. Projects I’ve Built -->
+      <section id="projects" class="reveal">
+        <DeepDive />
+      </section>
+
+      <!-- 3. The 4-Layer Pipeline -->
+      <section id="pipeline" class="reveal">
+        <ArchitectureFlow client:only="react" />
+      </section>
+
+      <!-- 4. Case studies -->
+      <section id="vault" class="reveal">
+        <VaultTeaser />
+      </section>
+
+      <!-- 5. GraphRAG Explorer -->
+      <section id="graphrag" class="reveal">
+        <GraphRAGExplorer client:only="react" />
+      </section>
+
+    </div>
+  </main>
+
+  <Footer client:visible />
+</Layout>
+
+<style>
+  main {
+    width: 100%;
+    min-height: 100vh;
+  }
+  section {
+    width: 100%;
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  window.addEventListener('load', () => {
+    gsap.utils.toArray('.reveal').forEach((el: any) => {
+      gsap.to(el, {
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 85%',
+          toggleActions: 'play none none none'
+        },
+        opacity: 1,
+        y: 0,
+        duration: 1.2,
+        ease: 'power3.out'
+      });
+    });
+  });
+</script>
